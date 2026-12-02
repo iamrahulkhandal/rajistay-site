@@ -1,7 +1,14 @@
 # Rajistay site
 
-Public pages for the Rajistay hotel check-in app, served by GitHub Pages at
-https://iamrahulkhandal.github.io/rajistay-site/
+Public pages for the Rajistay hotel check-in app, served at https://rajistay.aeorbit.com/ by nginx on the
+Aeorbit-app server (from `/var/www/rajistay/site`; the API is at `/api`, the app's web build at `/admin`).
+The old GitHub Pages copy (https://iamrahulkhandal.github.io/rajistay-site/) is what app 1.0.0 links to.
+
+Deploy:
+
+```bash
+rsync -a --delete --exclude .git --exclude .gitignore --exclude README.md ./ Aeorbit-app:/var/www/rajistay/site/
+```
 
 - `index.html`: what Rajistay is, contact
 - `privacy.html`: privacy policy (Play Store "Privacy policy" link)
