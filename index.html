@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rajistay – Guest register for Rajasthan hotels</title>
+<meta name="description" content="Rajistay is the guest check-in app for hotels in Rajasthan: scan each guest's ID, take their photo, and get the e-Visitor entry ready before you hand over the key.">
+<meta name="theme-color" content="#2B3990">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="hero-page">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="">Rajistay</a>
+    <nav aria-label="Site">
+      <a href="./" aria-current="page">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="delete-account.html">Delete account</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1>Your hotel's guest register, on your phone</h1>
+        <p class="lead">Rajistay is the check-in app for hotels in Rajasthan. Scan each guest's ID, take their photo, and have the e-Visitor entry ready before you hand over the key.</p>
+        <div class="cta">
+          <a class="btn light" href="#how">See how check-in works</a>
+          <a class="btn ghost" href="#contact">Contact us</a>
+        </div>
+        <p class="note">For Android. Now in testing on Google Play; ask us to join.</p>
+      </div>
+
+      <div class="phone" aria-label="Example of a check-in in the app (sample guests)">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>Room 104</span></div>
+          <h3>Room 104 · 2 guests</h3>
+          <p class="sub">Arriving from Delhi · 2 nights</p>
+          <div class="card">
+            <div class="guest"><div class="face" aria-hidden="true"></div>
+              <div><b>Aarav Mehta</b><span>Aadhaar XXXX XXXX 4821 · 34 yrs</span></div></div>
+            <div class="chips"><span class="chip">ID scanned</span><span class="chip">Photo taken</span></div>
+          </div>
+          <div class="card">
+            <div class="guest"><div class="face b" aria-hidden="true"></div>
+              <div><b>Priya Mehta</b><span>Passport ·····7310 · 31 yrs</span></div></div>
+            <div class="chips"><span class="chip">ID scanned</span><span class="chip">Photo taken</span></div>
+          </div>
+          <div class="card ev">
+            <div><b>e-Visitor entry</b><span>All fields ready to fill</span></div>
+            <span class="chip wait">To submit</span>
+          </div>
+          <div class="mockbtn">Open e-Visitor and submit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="how">
+    <div class="wrap">
+      <h2>How check-in works</h2>
+      <p class="intro">The front desk does it in a couple of minutes, one guest at a time, on any Android phone.</p>
+      <ol class="steps">
+        <li><b>Pick the room</b><p>See which rooms are free, cleaning, or occupied, and start a check-in.</p></li>
+        <li><b>Scan each ID</b><p>Aadhaar, passport, driving licence or voter ID. Rajistay reads the details; staff check them.</p></li>
+        <li><b>Take a photo</b><p>Every guest gets a photo. Babies under 3 can skip it. Children are linked to the adult responsible for them.</p></li>
+        <li><b>Submit e-Visitor, give the key</b><p>Rajistay lays out the e-Visitor entry. Staff submit it on the police portal with the hotel's own SSO ID, then hand over the key.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Built to keep guests' IDs safe</h2>
+      <p class="intro">A hotel holds a lot of personal data. Rajistay keeps it locked down and keeps it only as long as needed.</p>
+      <div class="points">
+        <div><b>Encrypted ID numbers and photos</b><p>ID numbers and every ID photo, guest photo and e-Aadhaar file are encrypted on our server. The app shows ID numbers masked, like XXXX XXXX 4821.</p></div>
+        <div><b>Only the staff who need it</b><p>The owner decides who can check guests in, see ID photos, or run reports. Every look at an ID photo after check-in is logged.</p></div>
+        <div><b>Deleted after 7 years</b><p>Check-in records are kept for 7 years after check-out so the hotel can show them to the police when asked, then deleted automatically.</p></div>
+        <div><b>We never see your SSO</b><p>Rajistay never asks for or stores the hotel's Rajasthan SSO ID or password. Staff sign in to e-Visitor themselves.</p></div>
+        <div><b>No ads, no trackers</b><p>The app has no advertising or analytics SDKs, and we never sell or share data.</p></div>
+        <div><b>Read on our own server</b><p>IDs are read on Rajistay's own server. No outside AI or ID-checking service sees them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Talk to us</h2>
+        <p>Questions, help setting up your hotel, joining the test, or anything about your data: email <a class="mail" href="mailto:rahulkhandaltool@gmail.com">rahulkhandaltool@gmail.com</a>.</p>
+      </div>
+      <a class="btn light" style="border:1px solid var(--line)" href="mailto:rahulkhandaltool@gmail.com">Email us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rajistay · Rahul Sharma · India</span>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete account</a></nav>
+  </div>
+</footer>
+</body>
+</html>
