@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2B3990">
+<title>Add your ID – Rajistay</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* Guest upload page, opened from the link the hotel sends (/u/<token>). Talks to /api/v1/public/links/<token>.
+   Brand: indigo #2B3990, Inter, same tokens as the site and the app. */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/fonts/Inter_400Regular.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/fonts/Inter_600SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(/fonts/Inter_700Bold.woff2) format("woff2"); }
+:root {
+  --brand: #2B3990; --brand-dark: #1F2A70; --tint: #EEF0FB;
+  --ink: #15171F; --ink2: #4A5060; --ink3: #6B7180;
+  --line: #E6E8EC; --ground: #F5F6F8; --surface: #FFFFFF;
+  --ok: #1E7A45; --ok-bg: #E5F4EA; --bad: #A4231C; --bad-bg: #FDECEA;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[hidden] { display: none !important; }
+.top { background: var(--brand); color: #fff; padding: calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) 22px max(16px, env(safe-area-inset-left, 0px)); }
+.bar { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.lang { display: flex; border: 1.5px solid rgba(255,255,255,.4); border-radius: 999px; overflow: hidden; }
+.lang button { appearance: none; border: 0; background: transparent; color: #D7DBF3; font: 600 14px Inter, system-ui, sans-serif; padding: 6px 12px; min-height: 34px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--brand); }
+.hello { max-width: 560px; margin: 18px auto 0; }
+.hello h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }
+.hello p { margin: 0; color: #D7DBF3; font-size: 15px; }
+main { max-width: 560px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 32px) max(16px, env(safe-area-inset-left, 0px)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+.card h2 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.muted { color: var(--ink3); font-size: 14px; margin: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+.tabs button { appearance: none; border: 0; border-radius: 10px; background: transparent; color: var(--ink2); font: 600 15px Inter, system-ui, sans-serif; padding: 10px 6px; min-height: 44px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--brand); color: #fff; }
+label.lbl { display: block; font-weight: 600; font-size: 14px; color: var(--ink2); margin: 14px 0 6px; }
+select, input[type="password"], input[type="text"] { width: 100%; font: 400 16px Inter, system-ui, sans-serif; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; min-height: 48px; }
+select:focus, input:focus { outline: none; border-color: var(--brand); }
+.pick { display: flex; align-items: center; gap: 12px; border: 1.5px dashed #C5CAE6; border-radius: 14px; padding: 12px; background: var(--tint); cursor: pointer; min-height: 72px; }
+.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pick .thumb { width: 72px; height: 48px; border-radius: 8px; background: #fff; border: 1px solid var(--line); flex: none; display: grid; place-items: center; overflow: hidden; color: var(--brand); font-weight: 700; font-size: 22px; }
+.pick .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pick .txt { min-width: 0; }
+.pick .txt b { display: block; color: var(--brand); }
+.pick .txt span { display: block; color: var(--ink3); font-size: 13px; overflow-wrap: anywhere; }
+.btn { appearance: none; border: 0; width: 100%; min-height: 52px; border-radius: 14px; background: var(--brand); color: #fff; font: 600 17px Inter, system-ui, sans-serif; margin-top: 18px; cursor: pointer; }
+.btn:disabled { background: #A9AFD3; cursor: default; }
+.err { background: var(--bad-bg); color: var(--bad); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
+.hint { font-size: 13px; color: var(--ink3); margin: 6px 0 0; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; margin-bottom: 14px; }
+summary { font-weight: 600; cursor: pointer; color: var(--brand); }
+details ol { margin: 10px 0 0; padding-left: 20px; }
+details li { margin-bottom: 6px; }
+.state { text-align: center; padding: 34px 18px; }
+.state .icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 14px; font-size: 30px; font-weight: 700; }
+.state .icon.ok { background: var(--ok-bg); color: var(--ok); }
+.state .icon.bad { background: var(--bad-bg); color: var(--bad); }
+.state h2 { font-size: 22px; margin: 0 0 6px; }
+.foot { font-size: 13px; color: var(--ink3); text-align: center; margin-top: 8px; }
+.foot a { color: var(--brand); }
+.spin { width: 28px; height: 28px; border: 3px solid var(--tint); border-top-color: var(--brand); border-radius: 50%; margin: 0 auto 12px; animation: s 0.9s linear infinite; }
+@keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><img src="/icon.svg" alt="">Rajistay</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="hi">हिन्दी</button>
+    </div>
+  </div>
+  <div class="hello" id="hello" hidden>
+    <h1 id="helloName"></h1>
+    <p id="helloStay"></p>
+  </div>
+</header>
+
+<main>
+  <!-- Loading, expired, used, done: one message card -->
+  <div class="card state" id="state">
+    <div class="spin" id="stateSpin"></div>
+    <div class="icon" id="stateIcon" hidden></div>
+    <h2 id="stateTitle" data-t="loading"></h2>
+    <p class="muted" id="stateText"></p>
+  </div>
+
+  <div id="form" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabCard" aria-selected="true" data-t="tabCard"></button>
+      <button type="button" role="tab" id="tabPdf" aria-selected="false" data-t="tabPdf"></button>
+    </div>
+
+    <form class="card" id="cardForm" novalidate>
+      <h2 data-t="cardTitle"></h2>
+      <p class="muted" data-t="cardSub"></p>
+      <label class="lbl" for="kind" data-t="kind"></label>
+      <select id="kind">
+        <option value="aadhaar" data-t="k_aadhaar"></option>
+        <option value="voter_id" data-t="k_voter_id"></option>
+        <option value="driving_licence" data-t="k_driving_licence"></option>
+        <option value="passport" data-t="k_passport"></option>
+        <option value="pan" data-t="k_pan"></option>
+        <option value="other" data-t="k_other"></option>
+      </select>
+      <label class="lbl" data-t="front"></label>
+      <label class="pick">
+        <input type="file" id="front" accept="image/*">
+        <span class="thumb" id="frontThumb">+</span>
+        <span class="txt"><b data-t="takePhoto"></b><span id="frontName" data-t="cameraOrGallery"></span></span>
+      </label>
+      <label class="lbl"><span data-t="back"></span> <span class="muted" id="backOpt" data-t="optional"></span></label>
+      <label class="pick">
+        <input type="file" id="back" accept="image/*">
+        <span class="thumb" id="backThumb">+</span>
+        <span class="txt"><b data-t="takePhoto"></b><span id="backName" data-t="backWhy"></span></span>
+      </label>
+      <button class="btn" id="cardSend" type="submit" data-t="send"></button>
+      <div class="err" id="cardErr" role="alert" hidden></div>
+    </form>
+
+    <form class="card" id="pdfForm" novalidate hidden>
+      <h2 data-t="pdfTitle"></h2>
+      <p class="muted" data-t="pdfSub"></p>
+      <label class="lbl" data-t="pdfFile"></label>
+      <label class="pick">
+        <input type="file" id="pdf" accept="application/pdf,.pdf">
+        <span class="thumb">PDF</span>
+        <span class="txt"><b data-t="choosePdf"></b><span id="pdfName" data-t="fromFiles"></span></span>
+      </label>
+      <label class="lbl" for="password" data-t="password"></label>
+      <input type="password" id="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+      <p class="hint" data-t="passwordHint"></p>
+      <button class="btn" id="pdfSend" type="submit" data-t="send"></button>
+      <div class="err" id="pdfErr" role="alert" hidden></div>
+    </form>
+
+    <details id="guide">
+      <summary data-t="guideTitle"></summary>
+      <ol>
+        <li data-t="g1"></li>
+        <li data-t="g2"></li>
+        <li data-t="g3"></li>
+        <li data-t="g4"></li>
+      </ol>
+      <p class="hint" data-t="gNote"></p>
+    </details>
+
+    <p class="foot"><span data-t="privacy"></span> <a href="/privacy.html" data-t="privacyLink"></a></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var T = {
+    en: {
+      loading: 'Opening your link…',
+      hello: 'Namaste {name}',
+      stay: '{hotel}, {city} · Room {room}',
+      until: 'This link works until {time}.',
+      tabCard: 'Photo of ID card',
+      tabPdf: 'e-Aadhaar PDF',
+      cardTitle: 'Take a photo of your ID card',
+      cardSub: 'Put the card on a table in good light, so all the text is sharp.',
+      kind: 'Which ID?',
+      k_aadhaar: 'Aadhaar card', k_voter_id: 'Voter ID', k_driving_licence: 'Driving licence', k_passport: 'Passport', k_pan: 'PAN card', k_other: 'Other government ID',
+      front: 'Front side',
+      back: 'Back side',
+      optional: '(if it has one)',
+      takePhoto: 'Take or choose a photo',
+      cameraOrGallery: 'Camera or gallery',
+      backWhy: 'Aadhaar and Voter ID have the address on the back',
+      choosePdf: 'Choose the PDF',
+      fromFiles: 'From Downloads or Files',
+      pdfTitle: 'Upload your e-Aadhaar',
+      pdfSub: 'The PDF you downloaded from UIDAI (myAadhaar or the mAadhaar app).',
+      pdfFile: 'e-Aadhaar PDF',
+      password: 'PDF password',
+      passwordHint: 'First 4 letters of your name in CAPITALS and your birth year, e.g. RAHU1990. It is used once to open the file and not saved.',
+      send: 'Send to the hotel',
+      sending: 'Sending…',
+      needFront: 'Add a photo of the front of the card.',
+      needPdf: 'Choose your e-Aadhaar PDF.',
+      needPassword: 'Enter the PDF password.',
+      notPdf: 'This is not a PDF file. Choose the e-Aadhaar PDF.',
+      tooBig: 'This file is too big. Use a file under 8 MB.',
+      network: 'Could not send. Check your internet and try again.',
+      failed: 'Something went wrong. Try again.',
+      wrongPassword: 'Wrong password. Use the first 4 letters of your name in CAPITALS and your birth year, e.g. RAHU1990.',
+      notEaadhaar: 'This PDF is not an e-Aadhaar from UIDAI. Download it again from myAadhaar.',
+      notImage: 'This file is not a photo. Choose a photo of the card.',
+      guideTitle: 'No e-Aadhaar on your phone? Get it in 2 minutes',
+      g1: 'Open myaadhaar.uidai.gov.in in your browser (or the mAadhaar app).',
+      g2: 'Log in with your Aadhaar number and the OTP sent to your mobile.',
+      g3: 'Tap "Download Aadhaar" and save the PDF.',
+      g4: 'Come back to this page, choose "e-Aadhaar PDF" and upload it.',
+      gNote: 'The PDF password is the first 4 letters of your name in capitals and your birth year.',
+      privacy: 'Your ID goes only to this hotel, for the guest register the law requires.',
+      privacyLink: 'Privacy policy',
+      doneTitle: 'Done, thank you!',
+      doneText: '{hotel} has your ID. You can close this page.',
+      doneAadhaar: 'Aadhaar {masked} received.',
+      expiredTitle: 'This link has expired',
+      expiredText: 'Links work for 30 minutes. Ask the hotel to send a new one.',
+      usedTitle: 'Your ID is already uploaded',
+      usedText: 'Nothing more to do. You can close this page.',
+      badTitle: 'This link is not valid',
+      badText: 'Check that the whole link was opened, or ask the hotel to send it again.',
+      offlineTitle: 'Could not open the link',
+      offlineText: 'Check your internet and reload the page.'
+    },
+    hi: {
+      loading: 'आपका लिंक खुल रहा है…',
+      hello: 'नमस्ते {name}',
+      stay: '{hotel}, {city} · कमरा {room}',
+      until: 'यह लिंक {time} तक चलेगा।',
+      tabCard: 'ID कार्ड की फ़ोटो',
+      tabPdf: 'e-Aadhaar PDF',
+      cardTitle: 'अपने ID कार्ड की फ़ोटो लें',
+      cardSub: 'कार्ड को अच्छी रोशनी में मेज़ पर रखें, ताकि सारा लिखा साफ़ दिखे।',
+      kind: 'कौन सा ID?',
+      k_aadhaar: 'आधार कार्ड', k_voter_id: 'वोटर ID', k_driving_licence: 'ड्राइविंग लाइसेंस', k_passport: 'पासपोर्ट', k_pan: 'PAN कार्ड', k_other: 'अन्य सरकारी ID',
+      front: 'आगे की तरफ़',
+      back: 'पीछे की तरफ़',
+      optional: '(अगर हो)',
+      takePhoto: 'फ़ोटो लें या चुनें',
+      cameraOrGallery: 'कैमरा या गैलरी',
+      backWhy: 'आधार और वोटर ID में पता पीछे होता है',
+      choosePdf: 'PDF चुनें',
+      fromFiles: 'Downloads या Files से',
+      pdfTitle: 'अपना e-Aadhaar अपलोड करें',
+      pdfSub: 'UIDAI से डाउनलोड की गई PDF (myAadhaar या mAadhaar ऐप)।',
+      pdfFile: 'e-Aadhaar PDF',
+      password: 'PDF पासवर्ड',
+      passwordHint: 'आपके नाम के पहले 4 अक्षर CAPITAL में और जन्म का साल, जैसे RAHU1990। यह फ़ाइल खोलने के लिए एक बार इस्तेमाल होता है, सेव नहीं होता।',
+      send: 'होटल को भेजें',
+      sending: 'भेजा जा रहा है…',
+      needFront: 'कार्ड के आगे की तरफ़ की फ़ोटो जोड़ें।',
+      needPdf: 'अपनी e-Aadhaar PDF चुनें।',
+      needPassword: 'PDF पासवर्ड डालें।',
+      notPdf: 'यह PDF फ़ाइल नहीं है। e-Aadhaar PDF चुनें।',
+      tooBig: 'फ़ाइल बहुत बड़ी है। 8 MB से छोटी फ़ाइल चुनें।',
+      network: 'भेजा नहीं जा सका। इंटरनेट देखें और फिर से कोशिश करें।',
+      failed: 'कुछ गड़बड़ हुई। फिर से कोशिश करें।',
+      wrongPassword: 'पासवर्ड ग़लत है। नाम के पहले 4 अक्षर CAPITAL में और जन्म का साल डालें, जैसे RAHU1990।',
+      notEaadhaar: 'यह PDF UIDAI का e-Aadhaar नहीं है। myAadhaar से फिर से डाउनलोड करें।',
+      notImage: 'यह फ़ाइल फ़ोटो नहीं है। कार्ड की फ़ोटो चुनें।',
+      guideTitle: 'फ़ोन में e-Aadhaar नहीं है? 2 मिनट में पाएँ',
+      g1: 'ब्राउज़र में myaadhaar.uidai.gov.in खोलें (या mAadhaar ऐप)।',
+      g2: 'आधार नंबर और मोबाइल पर आए OTP से लॉग इन करें।',
+      g3: '"Download Aadhaar" दबाएँ और PDF सेव करें।',
+      g4: 'इस पेज पर लौटें, "e-Aadhaar PDF" चुनें और अपलोड करें।',
+      gNote: 'PDF का पासवर्ड आपके नाम के पहले 4 अक्षर CAPITAL में और जन्म का साल है।',
+      privacy: 'आपका ID सिर्फ़ इस होटल को जाता है, क़ानून के अनुसार मेहमान रजिस्टर के लिए।',
+      privacyLink: 'प्राइवेसी पॉलिसी',
+      doneTitle: 'हो गया, धन्यवाद!',
+      doneText: '{hotel} को आपका ID मिल गया। आप यह पेज बंद कर सकते हैं।',
+      doneAadhaar: 'आधार {masked} मिल गया।',
+      expiredTitle: 'इस लिंक का समय ख़त्म हो गया',
+      expiredText: 'लिंक 30 मिनट तक चलता है। होटल से नया लिंक भेजने को कहें।',
+      usedTitle: 'आपका ID पहले ही अपलोड हो चुका है',
+      usedText: 'और कुछ नहीं करना है। आप यह पेज बंद कर सकते हैं।',
+      badTitle: 'यह लिंक सही नहीं है',
+      badText: 'देखें कि पूरा लिंक खुला है, या होटल से फिर से भेजने को कहें।',
+      offlineTitle: 'लिंक नहीं खुल सका',
+      offlineText: 'इंटरनेट देखें और पेज फिर से खोलें।'
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = 'en';
+  try { lang = localStorage.getItem('rajistay-lang') || ((navigator.language || '').toLowerCase().indexOf('hi') === 0 ? 'hi' : 'en'); } catch (e) {}
+  if (!T[lang]) lang = 'en';
+  var info = null;      // the link: hotel, room, guest name
+  var stateKey = null;  // what the message card shows, so a language switch can redraw it
+  var stateVars = {};
+  var MAX_MB = 8;
+
+  function t(key, vars) {
+    var s = T[lang][key] || T.en[key] || key;
+    return s.replace(/\{(\w+)\}/g, function (_, k) { return vars && vars[k] != null ? String(vars[k]) : ''; });
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = (lang === 'hi' ? 'अपना ID जोड़ें' : 'Add your ID') + ' – Rajistay';
+    var els = document.querySelectorAll('[data-t]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.dataset.keep) continue; // shows a chosen file name
+      el.textContent = t(el.dataset.t);
+    }
+    var btns = document.querySelectorAll('.lang button');
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', String(btns[j].dataset.lang === lang));
+    if (info) {
+      $('helloName').textContent = t('hello', { name: firstName(info.guest_name) });
+      $('helloStay').textContent = t('stay', { hotel: info.hotel_name, city: info.city, room: info.room }) + ' ' + t('until', { time: timeOf(info.expires_at) });
+    }
+    if (stateKey) showState(stateKey, stateVars);
+  }
+
+  function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+  function timeOf(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try { return d.toLocaleTimeString(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit' }); } catch (e) { return d.toTimeString().slice(0, 5); }
+  }
+
+  // kind: 'wait' | 'ok' | 'bad'; key: a T prefix with Title/Text, e.g. 'expired'
+  function showState(key, vars, kind) {
+    stateKey = key; stateVars = vars || {};
+    kind = kind || stateVars._kind || 'bad';
+    stateVars._kind = kind;
+    $('form').hidden = true;
+    $('state').hidden = false;
+    $('stateSpin').hidden = kind !== 'wait';
+    var icon = $('stateIcon');
+    icon.hidden = kind === 'wait';
+    icon.className = 'icon ' + (kind === 'ok' ? 'ok' : 'bad');
+    icon.textContent = kind === 'ok' ? '✓' : '!';
+    if (key === 'loading') { $('stateTitle').textContent = t('loading'); $('stateText').textContent = ''; return; }
+    $('stateTitle').textContent = t(key + 'Title');
+    var text = t(key + 'Text', stateVars);
+    if (key === 'done' && stateVars.masked) text = t('doneAadhaar', stateVars) + ' ' + text;
+    $('stateText').textContent = text;
+  }
+
+  var token = (location.pathname.match(/^\/u\/([A-Za-z0-9_-]{16,})\/?$/) || [])[1];
+  var api = token ? '/api/v1/public/links/' + encodeURIComponent(token) : null;
+
+  function errorCode(body) { return body && body.detail && typeof body.detail === 'object' ? body.detail.code : null; }
+  function errorText(body) {
+    if (!body || !body.detail) return null;
+    if (typeof body.detail === 'string') return body.detail;
+    if (body.detail.message) return body.detail.message;
+    return null;
+  }
+
+  function linkGone(status, body) {
+    if (status !== 410) return false;
+    showState(errorCode(body) === 'link_used' ? 'used' : 'expired', {}, errorCode(body) === 'link_used' ? 'ok' : 'bad');
+    return true;
+  }
+
+  function load() {
+    if (!api) { showState('bad', {}, 'bad'); return; }
+    showState('loading', {}, 'wait');
+    fetch(api, { cache: 'no-store' }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (body) {
+        if (linkGone(r.status, body)) return;
+        if (!r.ok) { showState(r.status === 404 || r.status === 422 ? 'bad' : 'offline', {}, 'bad'); return; }
+        info = body;
+        stateKey = null;
+        $('state').hidden = true;
+        $('hello').hidden = false;
+        $('form').hidden = false;
+        $('guide').open = !!info.with_guide;
+        render();
+      });
+    }).catch(function () { showState('offline', {}, 'bad'); });
+  }
+
+  // ---- tabs ----
+  function tab(pdf) {
+    $('tabCard').setAttribute('aria-selected', String(!pdf));
+    $('tabPdf').setAttribute('aria-selected', String(pdf));
+    $('cardForm').hidden = pdf;
+    $('pdfForm').hidden = !pdf;
+  }
+  $('tabCard').addEventListener('click', function () { tab(false); });
+  $('tabPdf').addEventListener('click', function () { tab(true); });
+
+  // ---- photos: shrink big camera photos before upload (the server keeps at most 3200 px) ----
+  var photos = { front: null, back: null };
+
+  function shrink(file) {
+    var MAX = 3200;
+    if (!window.createImageBitmap || !/^image\/(jpeg|png|webp)$/.test(file.type)) return Promise.resolve(file);
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+      var scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+      if (scale === 1 && file.size < 4 * 1024 * 1024) return file;
+      var c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (res) {
+        c.toBlob(function (b) { res(b ? new File([b], 'id.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.9);
+      });
+    }).catch(function () { return file; });
+  }
+
+  function pickPhoto(side) {
+    $(side).addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      $('cardErr').hidden = true;
+      shrink(f).then(function (out) {
+        photos[side] = out.type ? out : new Blob([out], { type: 'image/jpeg' });
+        var thumb = $(side + 'Thumb');
+        thumb.textContent = '';
+        var img = document.createElement('img');
+        img.alt = '';
+        img.src = URL.createObjectURL(out);
+        thumb.appendChild(img);
+        var name = $(side + 'Name');
+        name.dataset.keep = '1';
+        name.textContent = '✓ ' + (f.name || 'photo');
+      });
+    });
+  }
+  pickPhoto('front');
+  pickPhoto('back');
+
+  $('pdf').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    $('pdfErr').hidden = true;
+    var name = $('pdfName');
+    if (f) { name.dataset.keep = '1'; name.textContent = '✓ ' + f.name; }
+  });
+
+  function fail(box, msg) { box.textContent = msg; box.hidden = false; }
+
+  function submit(form, btn, box, data, after) {
+    btn.disabled = true;
+    btn.textContent = t('sending');
+    box.hidden = true;
+    fetch(api + form, { method: 'POST', body: data }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (body) {
+        if (linkGone(r.status, body)) return;
+        if (r.status === 413) { fail(box, t('tooBig')); return; }
+        var code = errorCode(body);
+        if (code === 'wrong_password') { fail(box, t('wrongPassword')); return; }
+        if (code === 'not_eaadhaar') { fail(box, t('notEaadhaar')); return; }
+        if (r.status === 415) { fail(box, form === '/card' ? t('notImage') : t('notPdf')); return; }
+        if (!r.ok) { fail(box, (lang === 'en' && errorText(body)) || t('failed')); return; }
+        after(body || {});
+      });
+    }).catch(function () { fail(box, t('network')); }).then(function () {
+      btn.disabled = false;
+      btn.textContent = t('send');
+    });
+  }
+
+  $('cardForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var box = $('cardErr');
+    if (!photos.front) { fail(box, t('needFront')); return; }
+    var big = [photos.front, photos.back].some(function (f) { return f && f.size > MAX_MB * 1024 * 1024; });
+    if (big) { fail(box, t('tooBig')); return; }
+    var data = new FormData();
+    data.append('kind', $('kind').value);
+    data.append('front', photos.front, 'front.jpg');
+    if (photos.back) data.append('back', photos.back, 'back.jpg');
+    submit('/card', $('cardSend'), box, data, function () {
+      showState('done', { hotel: info.hotel_name }, 'ok');
+    });
+  });
+
+  $('pdfForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var box = $('pdfErr');
+    var f = $('pdf').files && $('pdf').files[0];
+    var pw = $('password').value.trim();
+    if (!f) { fail(box, t('needPdf')); return; }
+    if (f.type && f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { fail(box, t('notPdf')); return; }
+    if (f.size > MAX_MB * 1024 * 1024) { fail(box, t('tooBig')); return; }
+    if (!pw) { fail(box, t('needPassword')); return; }
+    var data = new FormData();
+    // Some phones' file pickers give no type; the server needs application/pdf.
+    data.append('pdf', new Blob([f], { type: 'application/pdf' }), f.name || 'e-aadhaar.pdf');
+    data.append('password', pw);
+    submit('/eaadhaar', $('pdfSend'), box, data, function (body) {
+      $('password').value = '';
+      showState('done', { hotel: info.hotel_name, masked: body.masked || '' }, 'ok');
+    });
+  });
+
+  var langBtns = document.querySelectorAll('.lang button');
+  for (var i = 0; i < langBtns.length; i++) {
+    langBtns[i].addEventListener('click', function () {
+      lang = this.dataset.lang;
+      try { localStorage.setItem('rajistay-lang', lang); } catch (e) {}
+      // file names stay, everything else redraws
+      render();
+    });
+  }
+
+  render();
+  load();
+})();
+</script>
+</body>
+</html>
